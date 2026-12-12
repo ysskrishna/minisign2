@@ -9,7 +9,7 @@
 
 Verify and sign [Minisign](https://jedisct1.github.io/minisign/) signatures in Python, including the new **Minisign 2** post-quantum `.minisig2` format (SLH-DSA-SHA2-128s, FIPS 205), plus classic Minisign 1 Ed25519 `.minisig` files.
 
-Minisign 2 (released 4 Dec 2026) makes SLH-DSA keys the default, and older verifiers can't read them. minisign2 handles both formats with one call, so artifacts signed with Minisign 2 keys verify without a C or Go binary.
+Minisign 2 (released 4 Dec 2026) makes SLH-DSA keys the default, and older verifiers can't read them. Minisign2 handles both formats with one call, so artifacts signed with Minisign 2 keys verify without a C or Go binary.
 
 ## Features
 
@@ -79,7 +79,7 @@ Run `minisign2 --help` for all options.
 - Verifies real signatures made by minisign 2.0 and minizign.
 - Two-way tested against [go-minisign](https://github.com/jedisct1/go-minisign): Python signs and Go verifies, Go signs with keys from this package and Python verifies.
 - The SLH-DSA core produces byte-identical deterministic signatures to [@noble/post-quantum](https://github.com/paulmillr/noble-post-quantum).
-- JavaScript port: [minisign2-js](https://github.com/ysskrishna/minisign2-js) ([`minisign2` on npm](https://www.npmjs.com/package/minisign2)).
+- JavaScript port: [Minisign2 for JavaScript](https://github.com/ysskrishna/minisign2-js) ([`minisign2` on npm](https://www.npmjs.com/package/minisign2)).
 
 The pure-Python SLH-DSA signer is not constant-time: signing on a shared machine may leak timing information. Verification handles only public data.
 
@@ -99,11 +99,11 @@ The go-minisign interop tests are skipped unless `MINISIGN2_GO_INTEROP` points t
 - [Package on PyPI](https://pypi.org/project/minisign2/)
 - [Minisign format](https://jedisct1.github.io/minisign/)
 - [FIPS 205: SLH-DSA](https://csrc.nist.gov/pubs/fips/205/final)
-- [minisign2-js, the JavaScript port](https://github.com/ysskrishna/minisign2-js)
+- [Minisign2 for JavaScript](https://github.com/ysskrishna/minisign2-js)
 
 ## Built and maintained by
 
-minisign2 is built and maintained by:
+Minisign2 is built and maintained by:
 
 | | Name | GitHub | Role |
 |---|------|--------|------|
