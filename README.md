@@ -1,4 +1,4 @@
-# minisign2
+# Minisign2
 
 [![Tests](https://github.com/ysskrishna/minisign2/actions/workflows/test.yml/badge.svg)](https://github.com/ysskrishna/minisign2/actions/workflows/test.yml)
 [![Release](https://img.shields.io/github/v/release/ysskrishna/minisign2)](https://github.com/ysskrishna/minisign2/releases)
