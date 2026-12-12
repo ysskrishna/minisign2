@@ -9,4 +9,4 @@ require (
 	golang.org/x/sys v0.45.0 // indirect
 )
 
-replace github.com/jedisct1/go-minisign => ../go-minisign
+replace github.com/jedisct1/go-minisign => ./go-minisign
