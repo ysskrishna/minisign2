@@ -261,14 +261,21 @@ def parse_secret_key(text: Union[str, bytes], password: Optional[Bytesish] = Non
         if password is None:
             raise MinisignError("this secret key is encrypted; a password is required")
         n, r, p = scrypt_params(ops, mem)
-        stream = hashlib.scrypt(_to_bytes(password), salt=salt, n=n, r=r, p=p,
-                                maxmem=128 * n * r * p + 64 * 1024 * 1024, dklen=104)
+        stream = _scrypt(_to_bytes(password), salt, n, r, p, 104)
         keynum = bytes(a ^ b for a, b in zip(keynum, stream))
     key_id, sk, pk, chk = keynum[:8], keynum[8:40], keynum[40:72], keynum[72:104]
     # Like minisign: old unencrypted Ed25519 keys carry no checksum; SLH-DSA and encrypted keys always do.
     if (encrypted or alg == b"SL") and not hmac.compare_digest(_blake2b(alg + key_id + sk + pk, 32), chk):
         raise MinisignError("wrong password for that key" if encrypted else "secret key checksum mismatch")
     return SecretKey(alg.decode(), key_id, sk, pk, encrypted)
+
+
+def _scrypt(password: bytes, salt: bytes, n: int, r: int, p: int, dklen: int) -> bytes:
+    # hashlib.scrypt is missing when Python is built against LibreSSL (such as the macOS system Python 3.9).
+    if hasattr(hashlib, "scrypt"):
+        return hashlib.scrypt(password, salt=salt, n=n, r=r, p=p, maxmem=128 * n * r * p + 64 * 1024 * 1024, dklen=dklen)
+    from cryptography.hazmat.primitives.kdf.scrypt import Scrypt
+    return Scrypt(salt=salt, length=dklen, n=n, r=r, p=p).derive(password)
 
 
 def public_key_text(sk: SecretKey) -> str:
