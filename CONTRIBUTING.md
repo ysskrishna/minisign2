@@ -1,4 +1,4 @@
-# Contributing to minisign2
+# Contributing to Minisign2
 
 Thank you for your interest in contributing to `minisign2`! This document provides guidelines and instructions for contributing.
 
