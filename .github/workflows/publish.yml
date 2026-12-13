@@ -23,7 +23,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
+          fetch-depth: 0 # full history for the branch check below
           persist-credentials: false
+      - name: Check the tagged commit is on main
+        # Fails the run, so the publish job (which needs this one) never starts,
+        # when the tag points at a commit that is not on the default branch.
+        uses: ysskrishna/tag-guard@v1
       - name: Install uv
         uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
