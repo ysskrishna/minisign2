@@ -1,6 +1,6 @@
 [project]
 name = "minisign2"
-version = "1.0.0"
+version = "1.0.1"
 description = "Verify and sign Minisign 2 post-quantum (SLH-DSA) and Minisign 1 (Ed25519) signatures in Python"
 readme = "README.md"
 requires-python = ">=3.9"
