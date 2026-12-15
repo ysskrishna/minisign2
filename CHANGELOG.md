@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-15
+
+### Changed
+
+- Use the product title in the README
+
 ## [1.0.0] - 2026-12-13
 
 ### Added
@@ -21,5 +27,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Two-way interop tests against go-minisign
 - Python 3.9+, one dependency (`cryptography`)
 
-[Unreleased]: https://github.com/ysskrishna/minisign2/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/ysskrishna/minisign2/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/ysskrishna/minisign2/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/ysskrishna/minisign2/releases/tag/v1.0.0
