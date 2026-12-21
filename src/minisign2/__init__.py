@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
 
 from . import slhdsa
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 __all__ = [
     "MinisignError", "PublicKey", "Signature", "SecretKey", "parse_public_key", "parse_signature",
     "parse_secret_key", "verify", "is_valid", "sign", "generate_key_pair", "public_key_text",
